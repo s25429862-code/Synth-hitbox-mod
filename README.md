@@ -20,3 +20,4 @@ This is a client-side visual mod. Enlarging a displayed hitbox does not enlarge 
 The GitHub Actions workflow builds the mod with Java 25 and Gradle 9.7.1. The resulting JAR is uploaded as a workflow artifact.
 
 **Status:** project scaffold and configuration defaults only. The gameplay/rendering features and in-game settings screen are not implemented yet.
+
