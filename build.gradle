@@ -15,10 +15,10 @@ repositories {
 }
 
 dependencies {
-    // Minecraft 26.3 uses unobfuscated game classes; do not add a mappings layer.
+    // Minecraft 26.3 is unobfuscated: use regular Gradle dependency configurations.
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 }
 
 processResources {
