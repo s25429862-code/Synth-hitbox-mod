@@ -10,8 +10,7 @@ import java.nio.file.Path;
 
 public final class SynthConfig {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
-    private static final Path FILE = FabricLoader.getInstance()
-            .getConfigDir().resolve("synth-hitbox.json");
+    private static final Path FILE = FabricLoader.getInstance().getConfigDir().resolve("synth-hitbox.json");
 
     public boolean playerHitboxes = false;
     public double hitboxWidth = 0.6;
@@ -32,11 +31,16 @@ public final class SynthConfig {
     public boolean smallerWindCharges = true;
     public boolean smallerTotemEffects = true;
     public double globalItemScale = 0.70;
+    public double goldenAppleScale = 0.70;
+    public double enderPearlScale = 0.70;
+    public double windChargeScale = 0.70;
+    public double totemEffectScale = 0.70;
 
     public static SynthConfig load() {
         try {
             if (Files.exists(FILE)) {
-                return GSON.fromJson(Files.readString(FILE), SynthConfig.class);
+                SynthConfig loaded = GSON.fromJson(Files.readString(FILE), SynthConfig.class);
+                if (loaded != null) return loaded;
             }
         } catch (Exception e) {
             SynthHitboxClient.LOGGER.error("Could not load Synth Hitbox config", e);
